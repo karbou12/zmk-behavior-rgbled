@@ -1,0 +1,13 @@
+# Copyright (c) 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+# SPDX-License-Identifier: MIT
+
+config ZMK_RGBLED_BEHAVIOR
+    bool "RGB LED Behavior"
+    default y
+    depends on RGBLED_WIDGET
+    help
+        Enable RGB LED Behavior
+
+module = BEHAVIOR_RGBLED
+module-str = BEHAVIOR_RGBLED
+source "${ZEPHYR_BASE}/subsys/logging/Kconfig.template.log_config"

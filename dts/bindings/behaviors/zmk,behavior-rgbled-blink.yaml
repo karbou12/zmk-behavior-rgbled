@@ -1,0 +1,9 @@
+# Copyright (c) 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+# SPDX-License-Identifier: MIT
+
+description: RGB LED blink behavior
+
+compatible: "zmk,behavior-rgbled-blink"
+
+include: two_param.yaml
+
