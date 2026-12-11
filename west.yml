@@ -1,11 +1,8 @@
 manifest:
   remotes:
-    - name: remote-name
-      url-base: https://github.com/remote-name
+    - name: karbou12
+      url-base: https://github.com/karbou12
   projects:
-    # Together with the above defined remote, this refers to a module located at
-    # https://github.com/remote-name/repository-name
-    - name: repository-name
-      remote: remote-name
-      # This points to a west manifest file in the remote module for further imports
-      import: west.yml
+    - name: zmk-rgbled-widget
+      remote: karbou12
+      revision: feature/color-indication-api

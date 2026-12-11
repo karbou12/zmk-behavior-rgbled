@@ -1,0 +1,30 @@
+/*
+ * Copyright (c) 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <dt-bindings/zmk/behaviors.h>
+
+/ {
+    behaviors {
+#if ZMK_BEHAVIOR_OMIT(RLS)
+        /omit-if-no-ref/
+#endif
+        rls: rls {
+            compatible = "zmk,behavior-rgbled-solid";
+            #binding-cells = <2>;
+            display-name = "RGB LED Solid";
+        };
+
+#if ZMK_BEHAVIOR_OMIT(RLB)
+        /omit-if-no-ref/
+#endif
+        rlb: rlb {
+            compatible = "zmk,behavior-rgbled-blink";
+            #binding-cells = <2>;
+            display-name = "RGB LED Blink";
+        };
+    };
+};
+
