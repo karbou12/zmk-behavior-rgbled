@@ -1,0 +1,44 @@
+# Copyright (c) 2026 Tano Karbou (github: karbou12 / X: @karbou_12)
+# SPDX-License-Identifier: MIT
+
+description: RGB LED behavior wrapper
+
+compatible: "zmk,behavior-rgbled-wrapper"
+
+include: behavior-metadata.yaml
+
+properties:
+  "#binding-cells":
+    type: int
+    required: true
+    enum: [0, 1, 2]
+  target:
+    type: phandle
+    required: true
+  keycodes:
+    type: array
+    required: false
+    default: []
+    description: Optional keycode allowlist for the LED indication.
+  color:
+    type: int
+    required: true
+    enum: [0, 1, 2, 3, 4, 5, 6, 7]
+  type:
+    type: string
+    required: true
+    description: Solid indication while held, or a blink indication on press.
+    enum:
+      - "solid"
+      - "blink"
+  duration-ms:
+    type: int
+    required: false
+    default: 0
+    description: Solid indication duration in milliseconds; 0 lasts until release.
+  count:
+    type: int
+    required: false
+    default: 1
+    description: Number of blinks; used only when type is blink.
+    enum: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
