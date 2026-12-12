@@ -4,7 +4,7 @@
 config ZMK_RGBLED_BEHAVIOR
     bool "RGB LED Behavior"
     default y
-    depends on RGBLED_WIDGET
+    depends on RGBLED_WIDGET_API
     help
         Enable RGB LED Behavior
 
