@@ -1,7 +1,7 @@
 # ZMK RGB LED Behaviors
 
 This module provides two ZMK behaviors that call the color indication APIs from
-[`zmk-rgbled-widget`](https://github.com/karbou12/zmk-rgbled-widget):
+[`zmk-rgbled-widget`](https://github.com/karbou12/zmk-rgbled-widget/tree/feature/color-indication-api):
 
 - `&rls`: set an RGB LED color for a duration.
 - `&rlb`: blink an RGB LED color a specified number of times.
@@ -27,10 +27,10 @@ manifest:
 Enable the RGB LED widget in the keyboard configuration:
 
 ```conf
-CONFIG_RGBLED_WIDGET=y
+CONFIG_RGBLED_WIDGET_API=y
 ```
 
-`CONFIG_ZMK_RGBLED_BEHAVIOR` is enabled by default when `RGBLED_WIDGET` is
+`CONFIG_ZMK_RGBLED_BEHAVIOR` is enabled by default when `RGBLED_WIDGET_API` is
 enabled. It can be disabled explicitly if these behaviors are not needed.
 
 ## Keymap usage
