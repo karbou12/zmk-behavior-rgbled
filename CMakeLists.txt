@@ -10,4 +10,7 @@ if(CONFIG_ZMK_RGBLED_BEHAVIOR)
         src/behaviors/behavior_rgbled_blink.c
         src/behaviors/behavior_rgbled_solid.c
     )
+    if(CONFIG_ZMK_BEHAVIOR_RGBLED_WRAPPER)
+        zephyr_library_sources(src/behaviors/behavior_rgbled_wrapper.c)
+    endif()
 endif()

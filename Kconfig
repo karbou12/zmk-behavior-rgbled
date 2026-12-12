@@ -8,6 +8,14 @@ config ZMK_RGBLED_BEHAVIOR
     help
         Enable RGB LED Behavior
 
+config ZMK_BEHAVIOR_RGBLED_WRAPPER
+    bool "RGB LED wrapper behavior"
+    default y
+    depends on ZMK_RGBLED_BEHAVIOR
+    help
+        Enable a wrapper behavior that forwards bindings and indicates its
+        configured RGB LED color while pressed.
+
 module = BEHAVIOR_RGBLED
 module-str = BEHAVIOR_RGBLED
 source "${ZEPHYR_BASE}/subsys/logging/Kconfig.template.log_config"
