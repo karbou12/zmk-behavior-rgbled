@@ -62,7 +62,7 @@ behavior to invoke, `color` and `type` configure its indication, and
 forwarded unchanged. Set the cell count explicitly; it is not inferred from
 the target.
 
-```dts
+```c
 #include <dt-bindings/zmk/rgbled.h>
 
 / {
@@ -93,9 +93,17 @@ the target.
 
 Use the wrapper instead of the original behavior in the keymap:
 
-```dts
-&l_studio_unlock
-&led_mkp
+```c
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+        layer_0 {
+            &l_studio_unlock
+            &led_mkp MB1 // Solid CYAN
+            &led_mkp MB2 // No LED
+        };
+    };
+};
 ```
 
 Optionally, provide `keycodes` to limit the LED indication to matching keycodes.
@@ -104,7 +112,7 @@ forwarded for all keys; the allowlist only controls its LED indication. This
 filter compares against the target binding's first parameter, so use it with a
 target such as `&kp` whose first parameter is a keycode:
 
-```dts
+```c
 #include <dt-bindings/zmk/keys.h>
 
 keycodes = <A B C>;
@@ -112,7 +120,7 @@ keycodes = <A B C>;
 
 For a blink indication, select `type = "blink"` and configure `count`:
 
-```dts
+```c
 type = "blink";
 count = <3>;
 ```
